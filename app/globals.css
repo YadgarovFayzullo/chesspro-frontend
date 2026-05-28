@@ -1,26 +1,130 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap");
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+    /* ── Typography ─────────────────────────────────── */
+    --font-sans: "Inter", system-ui, sans-serif;
+
+    /* ── Base ──────────────────────────────────────── */
+    --color-background: #1a1a1a;
+    --color-foreground: #e8e8e8;
+
+    /* ── Surface layers ─────────────────────────────── */
+    --color-card: #2c2c2c;
+    --color-card-2: #242424;
+    --color-card-border: #3d3b39;
+    --color-muted: #3d3b39;
+    --color-muted-foreground: #888580;
+
+    /* ── Brand: Chess.com green ─────────────────────── */
+    --color-brand: #81b64c;
+    --color-brand-hover: #629432;
+    --color-brand-dim: rgba(129, 182, 76, 0.14);
+    --color-brand-border: rgba(129, 182, 76, 0.35);
+
+    /* ── Interactive ────────────────────────────────── */
+    --color-accent: #81b64c;
+    --color-accent-dim: rgba(129, 182, 76, 0.12);
+
+    /* ── Move classifications ───────────────────────── */
+    --color-best: #82ca45;
+    --color-best-bg: rgba(130, 202, 69, 0.12);
+    --color-best-border: rgba(130, 202, 69, 0.32);
+
+    --color-good: #5ba4cf;
+    --color-good-bg: rgba(91, 164, 207, 0.12);
+    --color-good-border: rgba(91, 164, 207, 0.32);
+
+    --color-inaccuracy: #f0c040;
+    --color-inaccuracy-bg: rgba(240, 192, 64, 0.12);
+    --color-inaccuracy-border: rgba(240, 192, 64, 0.32);
+
+    --color-mistake: #e58c3a;
+    --color-mistake-bg: rgba(229, 140, 58, 0.12);
+    --color-mistake-border: rgba(229, 140, 58, 0.32);
+
+    --color-blunder: #e05252;
+    --color-blunder-bg: rgba(224, 82, 82, 0.12);
+    --color-blunder-border: rgba(224, 82, 82, 0.32);
+
+    /* ── AI coach ───────────────────────────────────── */
+    --color-ai: #a78bfa;
+    --color-ai-bg: rgba(167, 139, 250, 0.1);
+    --color-ai-border: rgba(167, 139, 250, 0.3);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* ── Base ─────────────────────────────────────────── */
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    min-height: 100%;
+    font-family: "Inter", system-ui, sans-serif;
+    background: #1a1a1a;
+    color: #e8e8e8;
+}
+
+/* ── Scrollbar ─────────────────────────────────────── */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #3d3b39 transparent;
+}
+::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #3d3b39;
+    border-radius: 99px;
+}
+
+/* ── Animations ────────────────────────────────────── */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes pulseGlow {
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(129, 182, 76, 0);
+    }
+    50% {
+        box-shadow: 0 0 16px 4px rgba(129, 182, 76, 0.28);
+    }
+}
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.35s ease both;
+}
+.animate-slide-up {
+    animation: slideUp 0.4s ease both;
+}
+.animate-pulse-glow {
+    animation: pulseGlow 2.4s ease-in-out infinite;
+}
+.animate-spin {
+    animation: spin 1s linear infinite;
 }
